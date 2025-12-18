@@ -383,13 +383,9 @@ fn main() -> CmdResult {
     let files = run_fun!(find . -name "*.txt")?;
 
     run_cmd!(mkdir -p $dir)?;
-
-    run_cmd! {
-        cd $dir;
-        for f in files.lines() {
-            run_cmd!(cp $f .)?;
-        }
-    }?;
+    for f in files.lines() {
+        run_cmd!(cd $dir; cp $f .)?;
+    }
 
     run_cmd!(tar czf archive.tar.gz *.txt)?;
     let count = run_fun!(ls *.txt | wc -l)?;
