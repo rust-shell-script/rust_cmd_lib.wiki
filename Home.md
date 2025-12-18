@@ -376,19 +376,36 @@ echo "Done: $(ls *.txt | wc -l) files archived"
 **Rust equivalent:**
 ```rust
 use cmd_lib::*;
+use glob::glob;
 
 #[cmd_lib::main]
 fn main() -> CmdResult {
     let dir = "/tmp/test";
-    let files = run_fun!(find . -name "*.txt")?;
+
+    // Use glob crate instead of find with wildcard
+    let files: Vec<String> = glob("./**/*.txt")
+        .expect("Failed to read glob pattern")
+        .filter_map(|e| e.ok())
+        .map(|p| p.display().to_string())
+        .collect();
 
     run_cmd!(mkdir -p $dir)?;
-    for f in files.lines() {
+    for f in &files {
         run_cmd!(cd $dir; cp $f .)?;
     }
 
-    run_cmd!(tar czf archive.tar.gz *.txt)?;
-    let count = run_fun!(ls *.txt | wc -l)?;
+    // Get txt files in target dir for tar
+    let txt_files: Vec<String> = glob(&format!("{}/*.txt", dir))
+        .expect("Failed to read glob pattern")
+        .filter_map(|e| e.ok())
+        .map(|p| p.display().to_string())
+        .collect();
+
+    if !txt_files.is_empty() {
+        run_cmd!(cd $dir; tar czf archive.tar.gz $[txt_files])?;
+    }
+
+    let count = txt_files.len();
     run_cmd!(info "Done: $count files archived")?;
 
     Ok(())
