@@ -2,7 +2,7 @@
 
 ## Introduction
 
-`cmd_lib` lets you write shell-script-like code in Rust with compile-time safety and proper error handling. **By default, it behaves like bash with `set -euo pipefail`** - commands fail fast and errors propagate. You can bookmark some real project examples, where rust is being used for [xtask](https://github.com/fractalbits-labs/fractalbits-main/blob/main/xtask/src/cmd_build.rs) and [DevOps](https://github.com/fractalbits-labs/fractalbits-main/blob/main/vpc/fractalbits-bootstrap/src/common.rs).
+`cmd_lib` lets you write shell-script-like code in Rust with compile-time safety and proper error handling. **By default, it behaves like bash with `set -euo pipefail`** - commands fail fast and errors propagate. You can check some real project examples, where rust is being used for [xtask](https://github.com/fractalbits-labs/fractalbits-main/blob/main/xtask/src/cmd_build.rs) and [DevOps](https://github.com/fractalbits-labs/fractalbits-main/blob/main/vpc/fractalbits-bootstrap/src/common.rs).
 
 ## Quick Reference
 
